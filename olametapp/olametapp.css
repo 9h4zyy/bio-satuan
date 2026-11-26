@@ -1,0 +1,1606 @@
+/* ==========================================================================
+   OLAMET OFFICIAL AGENCY — PREMIUM LINK-IN-BIO DESIGN SYSTEM (olametapp.css)
+   Scoped completely under .ola so it cannot conflict with WordPress, Elementor,
+   or any host site stylesheets.
+   Theme: Signature Olamet Neon — Dark Obsidian (#07040d) with Neon Fuchsia
+          (#ec4899, #f43f5e) & Royal Electric Violet (#8b5cf6, #a855f7)
+   Website Context: https://olametapp.com/
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* --------------------------------------------------------------------------
+   Tokens & Base Scope
+   -------------------------------------------------------------------------- */
+.ola {
+    /* Brand Accent Colors */
+    --ola-fuchsia: #ec4899;
+    --ola-fuchsia-glow: rgba(236, 72, 153, 0.45);
+    --ola-rose: #f43f5e;
+    --ola-rose-glow: rgba(244, 63, 94, 0.4);
+    --ola-violet: #8b5cf6;
+    --ola-violet-glow: rgba(139, 92, 246, 0.45);
+    --ola-purple-deep: #581c87;
+    --ola-purple-dark: #3b0764;
+    --ola-amber: #f59e0b;
+    --ola-amber-glow: rgba(245, 158, 11, 0.35);
+
+    /* Social Brand Colors */
+    --ola-wa: #25d366;
+    --ola-wa-glow: rgba(37, 211, 102, 0.35);
+    --ola-tg: #229ed9;
+    --ola-tg-glow: rgba(34, 158, 217, 0.35);
+    --ola-ig: #e1306c;
+    --ola-tiktok: #00f2fe;
+
+    /* Dark Obsidian Surfaces */
+    --ola-bg-obsidian: #07040d;
+    --ola-bg-surface: rgba(19, 10, 34, 0.72);
+    --ola-bg-surface-hover: rgba(29, 16, 52, 0.88);
+    --ola-bg-card-inner: rgba(13, 7, 24, 0.78);
+
+    /* Glass Tokens */
+    --ola-glass-border: rgba(236, 72, 153, 0.22);
+    --ola-glass-border-hover: rgba(244, 63, 94, 0.65);
+    --ola-glass-border-violet: rgba(139, 92, 246, 0.45);
+    --ola-glass-shadow: 0 16px 42px -10px rgba(7, 4, 13, 0.75), 0 0 24px -6px rgba(236, 72, 153, 0.15);
+    --ola-glass-inset-glow: inset 0 1px 1px rgba(255, 255, 255, 0.16);
+
+    /* Neutrals & Text */
+    --ola-white: #ffffff;
+    --ola-text-main: #f8fafc;
+    --ola-text-secondary: #cbd5e1;
+    --ola-text-muted: #94a3b8;
+    --ola-text-dim: #64748b;
+
+    /* Gradients */
+    --ola-grad-brand: linear-gradient(135deg, #ec4899 0%, #a855f7 50%, #6366f1 100%);
+    --ola-grad-fuchsia: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+    --ola-grad-violet: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    --ola-grad-glass: linear-gradient(135deg, rgba(30, 15, 52, 0.7) 0%, rgba(13, 7, 24, 0.82) 100%);
+    --ola-grad-glass-hover: linear-gradient(135deg, rgba(46, 22, 78, 0.8) 0%, rgba(20, 10, 36, 0.9) 100%);
+    --ola-grad-text: linear-gradient(135deg, #ffffff 15%, #f472b6 60%, #c084fc 100%);
+
+    /* Fonts */
+    --ola-font-heading: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --ola-font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+    /* Layout & Animation */
+    --ola-shell-max: 580px;
+    --ola-radius-sm: 10px;
+    --ola-radius-md: 16px;
+    --ola-radius-lg: 24px;
+    --ola-radius-full: 9999px;
+    --ola-ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --ola-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Scoped Base Setup */
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    min-height: 100vh;
+    padding: 24px 16px 90px;
+    color: var(--ola-text-main);
+    background-color: var(--ola-bg-obsidian);
+    font-family: var(--ola-font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+}
+
+.ola *,
+.ola *::before,
+.ola *::after {
+    box-sizing: border-box;
+}
+
+.ola img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.ola h1,
+.ola h2,
+.ola h3,
+.ola h4,
+.ola p,
+.ola figure {
+    margin: 0;
+    padding: 0;
+}
+
+.ola a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ola button {
+    font-family: inherit;
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: inherit;
+}
+
+.ola i.ph,
+.ola i.ph-fill {
+    display: inline-block;
+    flex-shrink: 0;
+    line-height: 1;
+}
+
+.ola :focus-visible {
+    outline: 2px solid var(--ola-fuchsia);
+    outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Ambient Liquid Blobs & Tech Grid Background
+   -------------------------------------------------------------------------- */
+.ola-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ola-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.55;
+    animation: olaBlobFloat 18s ease-in-out infinite alternate;
+}
+
+.ola-blob--1 {
+    top: -80px;
+    left: -80px;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, #f43f5e 0%, rgba(244, 63, 94, 0) 70%);
+    animation-duration: 16s;
+}
+
+.ola-blob--2 {
+    top: 25%;
+    right: -100px;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, #8b5cf6 0%, rgba(139, 92, 246, 0) 70%);
+    animation-duration: 20s;
+    animation-delay: -4s;
+}
+
+.ola-blob--3 {
+    top: 55%;
+    left: -120px;
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, #ec4899 0%, rgba(236, 72, 153, 0) 70%);
+    animation-duration: 18s;
+    animation-delay: -8s;
+}
+
+.ola-blob--4 {
+    bottom: 5%;
+    right: -80px;
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, #581c87 0%, rgba(88, 28, 135, 0) 70%);
+    animation-duration: 22s;
+    animation-delay: -2s;
+}
+
+.ola-blob--5 {
+    bottom: -60px;
+    left: 15%;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, #f43f5e 0%, rgba(244, 63, 94, 0) 70%);
+    opacity: 0.35;
+    animation-duration: 14s;
+}
+
+@keyframes olaBlobFloat {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(35px, -45px, 0) scale(1.12);
+    }
+    100% {
+        transform: translate3d(-30px, 35px, 0) scale(0.92);
+    }
+}
+
+.ola-grid-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+    mask-image: radial-gradient(circle at 50% 20%, black 40%, transparent 90%);
+    -webkit-mask-image: radial-gradient(circle at 50% 20%, black 40%, transparent 90%);
+}
+
+/* --------------------------------------------------------------------------
+   Shell Container
+   -------------------------------------------------------------------------- */
+.ola-shell {
+    width: 100%;
+    max-width: var(--ola-shell-max);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Glass Surface Utility
+   -------------------------------------------------------------------------- */
+.ola-glass {
+    background: var(--ola-grad-glass);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--ola-glass-border);
+    box-shadow: var(--ola-glass-shadow), var(--ola-glass-inset-glow);
+    border-radius: var(--ola-radius-lg);
+    transition: transform 0.28s var(--ola-ease), border-color 0.28s var(--ola-ease), box-shadow 0.28s var(--ola-ease);
+}
+
+.ola-glass:hover {
+    border-color: var(--ola-glass-border-hover);
+    box-shadow: 0 20px 48px -10px rgba(236, 72, 153, 0.3), var(--ola-glass-inset-glow);
+}
+
+/* --------------------------------------------------------------------------
+   Scroll Reveal Animation
+   -------------------------------------------------------------------------- */
+.ola-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s var(--ola-ease), transform 0.55s var(--ola-ease);
+}
+
+.ola-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Profile Header
+   -------------------------------------------------------------------------- */
+.ola-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 8px;
+}
+
+/* Banner */
+.ola-banner {
+    position: relative;
+    width: 100%;
+    height: 160px;
+    border-radius: var(--ola-radius-lg);
+    overflow: hidden;
+    margin-bottom: -54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1f0b35 0%, #3b0764 50%, #150624 100%);
+    border: 1px solid rgba(236, 72, 153, 0.3);
+}
+
+.ola-banner-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    opacity: 0.85;
+    filter: saturate(1.15) contrast(1.05);
+    transition: transform 0.8s var(--ola-ease);
+}
+
+.ola-banner:hover .ola-banner-bg-img {
+    transform: scale(1.04);
+}
+
+.ola-banner::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(7, 4, 13, 0.25) 0%, rgba(7, 4, 13, 0.82) 100%);
+}
+
+.ola-banner-decor {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ola-banner-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(28px);
+}
+
+.ola-banner-orb--1 {
+    top: -15px;
+    left: -15px;
+    width: 120px;
+    height: 120px;
+    background: rgba(244, 63, 94, 0.65);
+}
+
+.ola-banner-orb--2 {
+    bottom: -15px;
+    right: -15px;
+    width: 140px;
+    height: 140px;
+    background: rgba(139, 92, 246, 0.65);
+}
+
+.ola-banner-logo-wrap {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 14px;
+    background: rgba(7, 4, 13, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(236, 72, 153, 0.4);
+    border-radius: var(--ola-radius-full);
+}
+
+.ola-banner-brand-icon {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    border-radius: 50%;
+}
+
+.ola-banner-brand-text {
+    font-family: var(--ola-font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ola-white);
+    text-transform: uppercase;
+}
+
+/* Avatar */
+.ola-avatar {
+    position: relative;
+    z-index: 2;
+    width: 108px;
+    height: 108px;
+    margin-bottom: 14px;
+}
+
+.ola-avatar-ring {
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #f43f5e 0%, #ec4899 40%, #a855f7 70%, #6366f1 100%);
+    box-shadow: 0 0 28px rgba(236, 72, 153, 0.65);
+    animation: olaRingSpin 10s linear infinite;
+}
+
+@keyframes olaRingSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.ola-avatar-inner {
+    position: absolute;
+    inset: 3px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #120822;
+    border: 2px solid rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.ola-avatar-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.35s var(--ola-spring);
+}
+
+.ola-avatar:hover .ola-avatar-inner img {
+    transform: scale(1.08);
+}
+
+/* Name & Tagline */
+.ola-name {
+    font-family: var(--ola-font-heading);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ola-white);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    background: var(--ola-grad-text);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.ola-name i.ph-seal-check {
+    color: var(--ola-fuchsia);
+    -webkit-text-fill-color: var(--ola-fuchsia);
+    font-size: 24px;
+    filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.8));
+}
+
+.ola-tagline {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ola-text-secondary);
+    max-width: 460px;
+    margin: 0 auto 12px;
+    line-height: 1.5;
+}
+
+.ola-desc {
+    font-size: 13.5px;
+    color: var(--ola-text-muted);
+    max-width: 480px;
+    margin: 0 auto 16px;
+    line-height: 1.55;
+}
+
+/* Trust Chips */
+.ola-chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.ola-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ola-text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--ola-radius-full);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: all 0.25s var(--ola-ease);
+}
+
+.ola-chip:hover {
+    background: rgba(236, 72, 153, 0.15);
+    border-color: rgba(236, 72, 153, 0.45);
+    color: var(--ola-white);
+    transform: translateY(-2px);
+}
+
+.ola-chip i {
+    font-size: 14px;
+    color: var(--ola-fuchsia);
+}
+
+/* --------------------------------------------------------------------------
+   DUAL WHATSAPP BUTTONS (SIDE-BY-SIDE)
+   User's specific preference for both Support numbers at the top
+   -------------------------------------------------------------------------- */
+.ola-wa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+}
+
+.ola-wa-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, rgba(37, 211, 102, 0.14) 0%, rgba(13, 7, 24, 0.88) 100%);
+    border: 1px solid rgba(37, 211, 102, 0.35);
+    border-radius: var(--ola-radius-md);
+    box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+    transition: transform 0.28s var(--ola-ease), border-color 0.28s var(--ola-ease), box-shadow 0.28s var(--ola-ease);
+    text-decoration: none;
+    color: var(--ola-white);
+    position: relative;
+    overflow: hidden;
+}
+
+.ola-wa-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(37, 211, 102, 0.25), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s var(--ola-ease);
+}
+
+.ola-wa-card:hover::before {
+    left: 180%;
+}
+
+.ola-wa-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(37, 211, 102, 0.8);
+    box-shadow: 0 16px 36px -8px rgba(37, 211, 102, 0.4), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.ola-wa-icon-wrap {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 24px;
+    box-shadow: 0 0 18px var(--ola-wa-glow);
+}
+
+.ola-wa-content {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.ola-wa-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #4ade80;
+    margin-bottom: 2px;
+}
+
+.ola-wa-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: #4ade80;
+    box-shadow: 0 0 8px #4ade80;
+    animation: olaPulse 2s infinite;
+}
+
+@keyframes olaPulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.4;
+        transform: scale(0.85);
+    }
+}
+
+.ola-wa-title {
+    font-family: var(--ola-font-heading);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ola-white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ola-wa-sub {
+    font-size: 12px;
+    color: var(--ola-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* --------------------------------------------------------------------------
+   PRIMARY REGISTRATION ACTION CARDS (Host & Agency)
+   -------------------------------------------------------------------------- */
+.ola-cta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    width: 100%;
+}
+
+.ola-cta-card {
+    position: relative;
+    padding: 20px 18px;
+    border-radius: var(--ola-radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: var(--ola-white);
+    transition: transform 0.3s var(--ola-spring), border-color 0.28s var(--ola-ease), box-shadow 0.28s var(--ola-ease);
+}
+
+.ola-cta-card:hover {
+    transform: translateY(-4px);
+}
+
+.ola-cta-shine {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+/* Host Card: Radiant Fuchsia / Rose */
+.ola-cta-host {
+    background: linear-gradient(145deg, rgba(244, 63, 94, 0.24) 0%, rgba(20, 9, 32, 0.95) 75%);
+    border: 1px solid rgba(244, 63, 94, 0.4);
+    box-shadow: 0 16px 36px -12px rgba(244, 63, 94, 0.35);
+}
+
+.ola-cta-host:hover {
+    border-color: rgba(244, 63, 94, 0.9);
+    box-shadow: 0 20px 48px -10px rgba(244, 63, 94, 0.55), 0 0 24px rgba(244, 63, 94, 0.35);
+}
+
+.ola-cta-host .ola-cta-badge-icon {
+    background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+    box-shadow: 0 0 20px rgba(244, 63, 94, 0.6);
+}
+
+/* Agency Card: Radiant Violet / Purple */
+.ola-cta-agency {
+    background: linear-gradient(145deg, rgba(139, 92, 246, 0.24) 0%, rgba(20, 9, 32, 0.95) 75%);
+    border: 1px solid rgba(139, 92, 246, 0.4);
+    box-shadow: 0 16px 36px -12px rgba(139, 92, 246, 0.35);
+}
+
+.ola-cta-agency:hover {
+    border-color: rgba(139, 92, 246, 0.9);
+    box-shadow: 0 20px 48px -10px rgba(139, 92, 246, 0.55), 0 0 24px rgba(139, 92, 246, 0.35);
+}
+
+.ola-cta-agency .ola-cta-badge-icon {
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.6);
+}
+
+.ola-cta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.ola-cta-badge-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--ola-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #ffffff;
+}
+
+.ola-cta-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: var(--ola-white);
+    transition: transform 0.28s var(--ola-ease), background-color 0.28s var(--ola-ease);
+}
+
+.ola-cta-card:hover .ola-cta-arrow {
+    transform: translate3d(2px, -2px, 0);
+    background: rgba(255, 255, 255, 0.22);
+}
+
+.ola-cta-title {
+    font-family: var(--ola-font-heading);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ola-white);
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+}
+
+.ola-cta-sub {
+    font-size: 13px;
+    color: var(--ola-text-secondary);
+    line-height: 1.45;
+}
+
+/* --------------------------------------------------------------------------
+   App Download Card (Play Store & App Store)
+   -------------------------------------------------------------------------- */
+.ola-download-card {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ola-download-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ola-download-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ola-download-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: var(--ola-radius-sm);
+    object-fit: cover;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(236, 72, 153, 0.3);
+}
+
+.ola-download-title {
+    font-family: var(--ola-font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ola-white);
+}
+
+.ola-download-desc {
+    font-size: 12.5px;
+    color: var(--ola-text-muted);
+}
+
+.ola-download-badges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.ola-store-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-radius: var(--ola-radius-md);
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--ola-white);
+    font-size: 13.5px;
+    font-weight: 600;
+    transition: all 0.25s var(--ola-ease);
+    text-decoration: none;
+}
+
+.ola-store-btn:hover {
+    background: rgba(236, 72, 153, 0.18);
+    border-color: rgba(236, 72, 153, 0.5);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px -4px rgba(236, 72, 153, 0.3);
+}
+
+.ola-store-btn i {
+    font-size: 20px;
+    color: var(--ola-fuchsia);
+}
+
+/* --------------------------------------------------------------------------
+   Section Dividers
+   -------------------------------------------------------------------------- */
+.ola-section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 2px;
+}
+
+.ola-section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--ola-font-heading);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ola-fuchsia);
+    white-space: nowrap;
+}
+
+.ola-section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(236, 72, 153, 0.35) 0%, rgba(255, 255, 255, 0.05) 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Direct Link Rows (Telegram, Email, Web, etc.)
+   -------------------------------------------------------------------------- */
+.ola-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    text-decoration: none;
+    color: var(--ola-white);
+}
+
+.ola-link:hover {
+    transform: translateY(-2px);
+}
+
+.ola-link-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--ola-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.ola-tone-wa {
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    box-shadow: 0 0 16px var(--ola-wa-glow);
+}
+
+.ola-tone-tg {
+    background: linear-gradient(135deg, #229ed9 0%, #0088cc 100%);
+    box-shadow: 0 0 16px var(--ola-tg-glow);
+}
+
+.ola-tone-email {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 0 16px var(--ola-amber-glow);
+}
+
+.ola-tone-ig {
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    box-shadow: 0 0 18px rgba(225, 48, 108, 0.4);
+}
+
+.ola-tone-tiktok {
+    background: linear-gradient(135deg, #00f2fe 0%, #4facfe 10%, #000000 50%, #fe0979 100%);
+    box-shadow: 0 0 18px rgba(254, 9, 121, 0.4);
+}
+
+.ola-tone-web {
+    background: linear-gradient(135deg, #8b5cf6 0%, #6366f1 100%);
+    box-shadow: 0 0 16px var(--ola-violet-glow);
+}
+
+.ola-link-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ola-link-title {
+    font-family: var(--ola-font-heading);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ola-white);
+    margin-bottom: 2px;
+}
+
+.ola-link-sub {
+    font-size: 12.5px;
+    color: var(--ola-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ola-link-arrow {
+    font-size: 18px;
+    color: var(--ola-text-muted);
+    transition: transform 0.25s var(--ola-ease), color 0.25s var(--ola-ease);
+}
+
+.ola-link:hover .ola-link-arrow {
+    transform: translate3d(3px, -3px, 0);
+    color: var(--ola-white);
+}
+
+/* --------------------------------------------------------------------------
+   Perks & Why Join Olamet Card (with Ecosystem Preview)
+   -------------------------------------------------------------------------- */
+.ola-perks-card {
+    padding: 22px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.ola-perks-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ola-perks-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--ola-radius-md);
+    background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #ffffff;
+    box-shadow: 0 0 20px var(--ola-fuchsia-glow);
+}
+
+.ola-perks-titles h2 {
+    font-family: var(--ola-font-heading);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ola-white);
+    margin-bottom: 4px;
+}
+
+.ola-perks-titles p {
+    font-size: 13px;
+    color: var(--ola-text-secondary);
+}
+
+.ola-perks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.ola-perk-item {
+    background: rgba(13, 7, 24, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--ola-radius-md);
+    padding: 14px 12px;
+    transition: transform 0.25s var(--ola-ease), border-color 0.25s var(--ola-ease);
+}
+
+.ola-perk-item:hover {
+    transform: translateY(-2px);
+    border-color: rgba(236, 72, 153, 0.4);
+}
+
+.ola-perk-item i {
+    font-size: 20px;
+    color: var(--ola-fuchsia);
+    margin-bottom: 8px;
+}
+
+.ola-perk-title {
+    font-family: var(--ola-font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ola-white);
+    margin-bottom: 4px;
+}
+
+.ola-perk-desc {
+    font-size: 12px;
+    color: var(--ola-text-muted);
+    line-height: 1.45;
+}
+
+.ola-ecosystem-preview {
+    margin-top: 4px;
+    border-radius: var(--ola-radius-md);
+    overflow: hidden;
+    border: 1px solid rgba(236, 72, 153, 0.25);
+    background: #0d061a;
+}
+
+.ola-ecosystem-preview img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform 0.5s var(--ola-ease);
+}
+
+.ola-ecosystem-preview:hover img {
+    transform: scale(1.03);
+}
+
+/* --------------------------------------------------------------------------
+   INTERACTIVE SOCIAL MEDIA SHOWCASE CARDS (Instagram & TikTok)
+   User's specific preference: Card Interaktif dengan tombol Follow langsung
+   -------------------------------------------------------------------------- */
+.ola-social-showcase {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ola-social-card {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ola-social-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ola-social-identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ola-social-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: #ffffff;
+}
+
+.ola-social-titles h3 {
+    font-family: var(--ola-font-heading);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ola-white);
+}
+
+.ola-social-handle {
+    font-size: 12.5px;
+    color: var(--ola-text-secondary);
+}
+
+.ola-follow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--ola-radius-full);
+    font-family: var(--ola-font-heading);
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    transition: transform 0.25s var(--ola-spring), box-shadow 0.25s var(--ola-ease);
+}
+
+.ola-follow-btn--ig {
+    background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    box-shadow: 0 4px 16px rgba(225, 48, 108, 0.4);
+}
+
+.ola-follow-btn--ig:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(225, 48, 108, 0.6);
+}
+
+.ola-follow-btn--tt {
+    background: linear-gradient(135deg, #fe2c55 0%, #25f4ee 100%);
+    color: #000000;
+    box-shadow: 0 4px 16px rgba(254, 44, 85, 0.4);
+}
+
+.ola-follow-btn--tt:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37, 244, 238, 0.5);
+}
+
+/* Social Media Teaser Visual Highlights */
+.ola-social-feed-tiles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.ola-feed-tile {
+    position: relative;
+    border-radius: var(--ola-radius-sm);
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+    background: #140924;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    text-align: center;
+    transition: transform 0.25s var(--ola-ease), border-color 0.25s var(--ola-ease);
+}
+
+.ola-feed-tile:hover {
+    transform: translateY(-2px);
+    border-color: rgba(236, 72, 153, 0.45);
+}
+
+.ola-feed-tile i {
+    font-size: 24px;
+    color: var(--ola-fuchsia);
+    margin-bottom: 6px;
+}
+
+.ola-feed-tile span {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ola-text-secondary);
+    line-height: 1.3;
+}
+
+.ola-social-bottom-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: var(--ola-radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ola-text-secondary);
+    text-decoration: none;
+    transition: background-color 0.25s var(--ola-ease), color 0.25s var(--ola-ease);
+}
+
+.ola-social-bottom-link:hover {
+    background: rgba(236, 72, 153, 0.15);
+    color: var(--ola-white);
+}
+
+/* --------------------------------------------------------------------------
+   Interactive FAQ Accordion
+   -------------------------------------------------------------------------- */
+.ola-faq-card {
+    padding: 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.ola-faq-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 4px;
+}
+
+.ola-faq-header i {
+    font-size: 22px;
+    color: var(--ola-fuchsia);
+}
+
+.ola-faq-header h2 {
+    font-family: var(--ola-font-heading);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ola-white);
+}
+
+.ola-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ola-faq-item {
+    background: rgba(13, 7, 24, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--ola-radius-md);
+    overflow: hidden;
+    transition: border-color 0.25s var(--ola-ease);
+}
+
+.ola-faq-item:hover {
+    border-color: rgba(236, 72, 153, 0.35);
+}
+
+.ola-faq-question {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 16px;
+    text-align: left;
+    font-family: var(--ola-font-heading);
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--ola-white);
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.ola-faq-arrow {
+    font-size: 16px;
+    color: var(--ola-fuchsia);
+    transition: transform 0.3s var(--ola-ease);
+}
+
+.ola-faq-item.is-open .ola-faq-arrow {
+    transform: rotate(180deg);
+}
+
+.ola-faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s var(--ola-ease), padding 0.35s var(--ola-ease);
+    padding: 0 16px;
+    font-size: 13px;
+    color: var(--ola-text-secondary);
+    line-height: 1.55;
+}
+
+.ola-faq-item.is-open .ola-faq-answer {
+    max-height: 160px;
+    padding: 0 16px 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.ola-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 24px 16px 8px;
+}
+
+.ola-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--ola-font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ola-white);
+}
+
+.ola-footer-brand img {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+}
+
+.ola-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    font-size: 12px;
+    color: var(--ola-text-muted);
+}
+
+.ola-footer-links a:hover {
+    color: var(--ola-fuchsia);
+}
+
+.ola-footer p {
+    font-size: 12px;
+    color: var(--ola-text-dim);
+}
+
+/* --------------------------------------------------------------------------
+   Floating Share Button & Bar
+   -------------------------------------------------------------------------- */
+.ola-float-bar {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+}
+
+.ola-float-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: var(--ola-radius-full);
+    background: linear-gradient(135deg, #f43f5e 0%, #ec4899 50%, #8b5cf6 100%);
+    color: #ffffff;
+    font-family: var(--ola-font-heading);
+    font-size: 14px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 10px 28px -4px rgba(236, 72, 153, 0.55), 0 0 16px rgba(244, 63, 94, 0.35);
+    transition: transform 0.28s var(--ola-spring), box-shadow 0.28s var(--ola-ease);
+}
+
+.ola-float-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 14px 36px -4px rgba(236, 72, 153, 0.75), 0 0 24px rgba(244, 63, 94, 0.55);
+}
+
+.ola-float-btn i {
+    font-size: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Share Modal (QR Code & Quick Share)
+   -------------------------------------------------------------------------- */
+.ola-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(7, 4, 13, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s var(--ola-ease);
+}
+
+.ola-modal-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.ola-modal {
+    width: 100%;
+    max-width: 400px;
+    background: linear-gradient(135deg, #1d0e33 0%, #0c0617 100%);
+    border: 1px solid rgba(236, 72, 153, 0.4);
+    border-radius: var(--ola-radius-lg);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(236, 72, 153, 0.25);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    transform: scale(0.92);
+    transition: transform 0.3s var(--ola-spring);
+}
+
+.ola-modal-backdrop.is-open .ola-modal {
+    transform: scale(1);
+}
+
+.ola-modal-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.ola-modal-title {
+    font-family: var(--ola-font-heading);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ola-white);
+}
+
+.ola-modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: var(--ola-white);
+    transition: background-color 0.2s var(--ola-ease);
+}
+
+.ola-modal-close:hover {
+    background: rgba(244, 63, 94, 0.4);
+}
+
+.ola-modal-qr {
+    padding: 12px;
+    background: #ffffff;
+    border-radius: var(--ola-radius-md);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    margin-bottom: 14px;
+}
+
+.ola-modal-qr img {
+    width: 200px;
+    height: 200px;
+    display: block;
+}
+
+.ola-modal-desc {
+    font-size: 13px;
+    color: var(--ola-text-secondary);
+    margin-bottom: 18px;
+    line-height: 1.45;
+}
+
+.ola-modal-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.ola-modal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 14px;
+    border-radius: var(--ola-radius-md);
+    font-family: var(--ola-font-heading);
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s var(--ola-ease);
+}
+
+.ola-modal-btn--primary {
+    background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+    color: #ffffff;
+    box-shadow: 0 4px 16px rgba(236, 72, 153, 0.4);
+}
+
+.ola-modal-btn--primary:hover {
+    box-shadow: 0 8px 24px rgba(236, 72, 153, 0.6);
+    transform: translateY(-2px);
+}
+
+.ola-modal-btn--secondary {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--ola-white);
+}
+
+.ola-modal-btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.16);
+    transform: translateY(-2px);
+}
+
+/* --------------------------------------------------------------------------
+   Toast Notification Feedback
+   -------------------------------------------------------------------------- */
+.ola-toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translate3d(-50%, -40px, 0);
+    z-index: 300;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 20px;
+    border-radius: var(--ola-radius-full);
+    background: rgba(18, 9, 31, 0.95);
+    border: 1px solid rgba(236, 72, 153, 0.5);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 20px rgba(236, 72, 153, 0.4);
+    color: var(--ola-white);
+    font-family: var(--ola-font-heading);
+    font-size: 14px;
+    font-weight: 600;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.35s var(--ola-spring), opacity 0.35s var(--ola-ease);
+}
+
+.ola-toast.is-active {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+}
+
+.ola-toast i {
+    color: #4ade80;
+    font-size: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Tweaks
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    .ola {
+        padding: 16px 12px 90px;
+    }
+
+    .ola-banner {
+        height: 140px;
+        margin-bottom: -46px;
+    }
+
+    .ola-avatar {
+        width: 96px;
+        height: 96px;
+    }
+
+    .ola-name {
+        font-size: 22px;
+    }
+
+    .ola-tagline {
+        font-size: 14px;
+    }
+
+    .ola-wa-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .ola-wa-card {
+        padding: 12px 14px;
+    }
+
+    .ola-cta-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .ola-perks-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ola-social-feed-tiles {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .ola-float-bar {
+        bottom: 16px;
+        right: 16px;
+    }
+}
+

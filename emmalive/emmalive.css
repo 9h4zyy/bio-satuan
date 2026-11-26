@@ -1,0 +1,1456 @@
+/* ==========================================================================
+   EMMA LIVE AGENCY — PREMIUM LINK-IN-BIO DESIGN SYSTEM (emmalive.css)
+   Scoped completely under .ela so it cannot conflict with WordPress or Elementor.
+   Theme: Electric Blue, Vivid Violet & Neon Magenta Glass (#4B24E9 -> #7408FD -> #B912FD)
+   Website Context: https://emmalive.app/
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap');
+
+/* --------------------------------------------------------------------------
+   Tokens & Base Scope
+   -------------------------------------------------------------------------- */
+.ela {
+    /* Brand Color Palette */
+    --ela-blue-electric: #0718e6;
+    --ela-indigo-vivid: #4b24e9;
+    --ela-violet-bright: #7408fd;
+    --ela-purple-neon: #8e42e7;
+    --ela-magenta: #b912fd;
+    --ela-pink-neon: #ff45d8;
+    --ela-pink-soft: #e77acb;
+    --ela-navy-dark: #0b0220;
+
+    /* Neutrals & Text */
+    --ela-white: #ffffff;
+    --ela-white-muted: rgba(255, 255, 255, 0.88);
+    --ela-white-dim: rgba(255, 255, 255, 0.68);
+    --ela-white-subtle: rgba(255, 255, 255, 0.42);
+
+    /* Liquid Frosted Glass Surfaces */
+    --ela-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+    --ela-glass-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.14) 100%);
+    --ela-glass-border: rgba(255, 255, 255, 0.36);
+    --ela-glass-border-hover: rgba(255, 255, 255, 0.78);
+    --ela-glass-shadow: 0 20px 48px -12px rgba(7, 24, 230, 0.42), 0 2px 10px rgba(0, 0, 0, 0.12);
+    --ela-glass-inset-glow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+
+    /* Glow Tokens */
+    --ela-glow-magenta: 0 0 28px rgba(185, 18, 253, 0.65);
+    --ela-glow-violet: 0 0 28px rgba(116, 8, 253, 0.65);
+    --ela-glow-blue: 0 0 28px rgba(7, 24, 230, 0.65);
+
+    /* Easings */
+    --ela-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --ela-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Base Layout */
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+    padding: 24px 16px 80px;
+    color: var(--ela-white);
+    background: linear-gradient(
+        180deg,
+        #4b24e9 0%,
+        #5f14f5 18%,
+        #7408fd 42%,
+        #9d15fa 68%,
+        #b912fd 86%,
+        #0718e6 100%
+    );
+    font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+}
+
+.ela *,
+.ela *::before,
+.ela *::after {
+    box-sizing: border-box;
+}
+
+.ela img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.ela h1,
+.ela h2,
+.ela h3,
+.ela p,
+.ela blockquote,
+.ela figure {
+    margin: 0;
+    padding: 0;
+}
+
+.ela a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.ela i.ph,
+.ela i.ph-fill {
+    flex: none;
+    line-height: 1;
+}
+
+.ela :focus-visible {
+    outline: 3px solid var(--ela-pink-neon);
+    outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Ambient Background & Floating Blobs
+   -------------------------------------------------------------------------- */
+.ela-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.ela-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(50px);
+    animation: ela-float 20s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.ela-blob--1 {
+    top: -100px;
+    left: -120px;
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, rgba(185, 18, 253, 0.65) 0%, rgba(185, 18, 253, 0) 70%);
+}
+
+.ela-blob--2 {
+    top: 120px;
+    right: -130px;
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(7, 24, 230, 0.7) 0%, rgba(7, 24, 230, 0) 70%);
+    animation-delay: -5s;
+}
+
+.ela-blob--3 {
+    top: 38%;
+    left: -160px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(116, 8, 253, 0.6) 0%, rgba(116, 8, 253, 0) 70%);
+    animation-delay: -3s;
+}
+
+.ela-blob--4 {
+    top: 60%;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(231, 122, 203, 0.55) 0%, rgba(231, 122, 203, 0) 70%);
+    animation-delay: -8s;
+}
+
+.ela-blob--5 {
+    bottom: -80px;
+    left: -100px;
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(7, 24, 230, 0.6) 0%, rgba(7, 24, 230, 0) 70%);
+    animation-delay: -12s;
+}
+
+@keyframes ela-float {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    }
+    50% {
+        transform: translate3d(24px, -36px, 0) scale(1.08) rotate(6deg);
+    }
+    100% {
+        transform: translate3d(-20px, 30px, 0) scale(0.94) rotate(-6deg);
+    }
+}
+
+/* Subtle Tech Dot Overlay */
+.ela-grid-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Container Shell
+   -------------------------------------------------------------------------- */
+.ela-shell {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Glass Surface Shared Styles
+   -------------------------------------------------------------------------- */
+.ela-glass {
+    position: relative;
+    background: var(--ela-glass-bg);
+    border: 1px solid var(--ela-glass-border);
+    border-radius: 26px;
+    box-shadow: var(--ela-glass-shadow), var(--ela-glass-inset-glow);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition: transform 0.35s var(--ela-ease), border-color 0.35s var(--ela-ease),
+        box-shadow 0.35s var(--ela-ease), background 0.35s var(--ela-ease);
+    overflow: hidden;
+}
+
+.ela-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        350px circle at var(--mx, -500px) var(--my, -500px),
+        rgba(255, 255, 255, 0.3),
+        transparent 50%
+    );
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.ela-glass:hover::before {
+    opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll Reveal Animation
+   -------------------------------------------------------------------------- */
+.ela-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s var(--ela-ease), transform 0.55s var(--ela-ease);
+    will-change: opacity, transform;
+}
+
+.ela-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Profile Header
+   -------------------------------------------------------------------------- */
+.ela-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 4px;
+}
+
+/* Banner Frame with Ambient Glowing Orbs */
+.ela-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 32px;
+    background:
+        radial-gradient(
+            circle at 50% 25%,
+            rgba(255, 255, 255, 0.32),
+            rgba(255, 255, 255, 0) 65%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(185, 18, 253, 0.45),
+            rgba(185, 18, 253, 0) 60%
+        ),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(116, 8, 253, 0.45) 50%, rgba(7, 24, 230, 0.4) 100%);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 20px 45px -12px rgba(7, 24, 230, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.ela-banner-decor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ela-banner-decor .ela-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(26px);
+    opacity: 0.85;
+    will-change: transform;
+}
+
+.ela-banner-decor .ela-orb--1 {
+    top: -25px;
+    left: 8%;
+    width: 130px;
+    height: 130px;
+    background: radial-gradient(circle, rgba(185, 18, 253, 0.9) 0%, rgba(185, 18, 253, 0) 70%);
+    animation: ela-float 9s ease-in-out infinite alternate;
+}
+
+.ela-banner-decor .ela-orb--2 {
+    bottom: -30px;
+    right: 8%;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(7, 24, 230, 0.85) 0%, rgba(7, 24, 230, 0) 70%);
+    animation: ela-float 12s ease-in-out infinite alternate-reverse;
+}
+
+.ela-banner-logo {
+    position: relative;
+    z-index: 2;
+    width: auto;
+    max-width: 65%;
+    max-height: 60px;
+    object-fit: contain;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.35));
+}
+
+/* Avatar with Glowing Ring */
+.ela-avatar {
+    --ela-a: 106px;
+    position: relative;
+    z-index: 3;
+    width: var(--ela-a);
+    height: var(--ela-a);
+    margin: -53px auto 14px;
+    padding: 5px;
+    border-radius: 50%;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.95),
+        rgba(255, 255, 255, 0.4)
+    );
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.95),
+        0 0 0 5px rgba(185, 18, 253, 0.4),
+        0 20px 40px -10px rgba(7, 24, 230, 0.55);
+}
+
+.ela-avatar-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(
+        from 0deg,
+        #b912fd,
+        #ff45d8,
+        #7408fd,
+        #0718e6,
+        #ffffff,
+        #b912fd
+    );
+    animation: ela-spin 8s linear infinite;
+    filter: drop-shadow(0 0 16px rgba(185, 18, 253, 0.75));
+    z-index: -1;
+}
+
+@keyframes ela-spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.ela-avatar-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #12032e 0%, #290859 55%, #0b0220 100%);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.ela-avatar-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.ela-name {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ela-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.ela-name i {
+    color: #ffde59;
+    font-size: 24px;
+    filter: drop-shadow(0 0 10px rgba(255, 222, 89, 0.8));
+    animation: ela-badge-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ela-badge-pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.ela-tagline {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ela-white-muted);
+    max-width: 420px;
+    margin: 0 auto 16px;
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Feature Chips */
+.ela-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.ela-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ela-white);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s var(--ela-ease);
+}
+
+.ela-chip:hover {
+    background: rgba(255, 255, 255, 0.26);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.ela-chip i {
+    font-size: 14px;
+    color: #ffde59;
+}
+
+/* --------------------------------------------------------------------------
+   Primary Action Cards (Become Agency & Become Host)
+   -------------------------------------------------------------------------- */
+.ela-cta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.ela-cta-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 16px;
+    border-radius: 24px;
+    color: var(--ela-white);
+    text-decoration: none;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+    transition: all 0.35s var(--ela-ease);
+}
+
+.ela-cta-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* Agency Card Accent (Neon Magenta Glow) */
+.ela-cta-agency {
+    background: linear-gradient(145deg, rgba(185, 18, 253, 0.5) 0%, rgba(116, 8, 253, 0.25) 100%);
+}
+
+.ela-cta-agency:hover {
+    box-shadow: 0 20px 42px -8px rgba(185, 18, 253, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* Host Card Accent (Electric Blue Glow) */
+.ela-cta-host {
+    background: linear-gradient(145deg, rgba(116, 8, 253, 0.45) 0%, rgba(7, 24, 230, 0.4) 100%);
+}
+
+.ela-cta-host:hover {
+    box-shadow: 0 20px 42px -8px rgba(7, 24, 230, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.ela-cta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.ela-cta-badge-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s var(--ela-ease-spring);
+}
+
+.ela-cta-card:hover .ela-cta-badge-icon {
+    transform: scale(1.1) rotate(-4deg);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.ela-cta-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: transform 0.3s var(--ela-ease), background 0.3s ease;
+}
+
+.ela-cta-card:hover .ela-cta-arrow {
+    transform: translate(3px, -3px);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.ela-cta-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 4px;
+    color: var(--ela-white);
+}
+
+.ela-cta-sub {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ela-white-muted);
+}
+
+/* Light Shine Effect */
+.ela-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.25),
+        transparent
+    );
+    transform: skewX(-22deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+.ela-cta-card:hover .ela-shine {
+    left: 140%;
+}
+
+/* --------------------------------------------------------------------------
+   Contact Channel Link Cards
+   -------------------------------------------------------------------------- */
+.ela-link {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 20px;
+    gap: 14px;
+    color: var(--ela-white);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.ela-link:hover {
+    transform: translateY(-3px) scale(1.01);
+    border-color: var(--ela-glass-border-hover);
+    background: var(--ela-glass-bg-hover);
+    box-shadow: 0 16px 36px -10px rgba(7, 24, 230, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.ela-link-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s var(--ela-ease-spring);
+}
+
+.ela-link:hover .ela-link-icon {
+    transform: scale(1.12);
+}
+
+/* Icon Tones */
+.ela-tone-wa {
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    color: #ffffff;
+}
+
+.ela-tone-tg {
+    background: linear-gradient(135deg, #2aabee 0%, #229ed9 100%);
+    color: #ffffff;
+}
+
+.ela-tone-email {
+    background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%);
+    color: #ffffff;
+}
+
+.ela-tone-fb {
+    background: linear-gradient(135deg, #1877f2 0%, #0c56be 100%);
+    color: #ffffff;
+}
+
+.ela-tone-ig {
+    background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+    color: #ffffff;
+}
+
+.ela-tone-tiktok {
+    background: #000000;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(255, 0, 79, 0.4), 0 0 14px rgba(0, 242, 234, 0.4);
+}
+
+.ela-tone-threads {
+    background: linear-gradient(135deg, #222222 0%, #000000 100%);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.2);
+}
+
+.ela-tone-x {
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.22);
+}
+
+.ela-tone-web {
+    background: linear-gradient(135deg, #7408fd 0%, #b912fd 100%);
+    color: #ffffff;
+}
+
+.ela-link-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.ela-link-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--ela-white);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.ela-link-sub {
+    font-size: 12.5px;
+    color: var(--ela-white-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+.ela-link-arrow {
+    font-size: 18px;
+    color: var(--ela-white-dim);
+    transition: transform 0.3s var(--ela-ease), color 0.3s ease;
+}
+
+.ela-link:hover .ela-link-arrow {
+    transform: translate(3px, -3px);
+    color: var(--ela-white);
+}
+
+/* --------------------------------------------------------------------------
+   Section Dividers
+   -------------------------------------------------------------------------- */
+.ela-section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    margin-bottom: 2px;
+}
+
+.ela-section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ela-white);
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+.ela-section-label i {
+    color: #ffde59;
+}
+
+.ela-section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0%, transparent 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Agency Perks ("Why Choose Us") Card
+   -------------------------------------------------------------------------- */
+.ela-perks-card {
+    padding: 22px 18px;
+}
+
+.ela-perks-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.ela-perks-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(185, 18, 253, 0.4) 0%, rgba(7, 24, 230, 0.4) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #ffde59;
+}
+
+.ela-perks-titles h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ela-white);
+}
+
+.ela-perks-titles p {
+    font-size: 12px;
+    color: var(--ela-white-muted);
+}
+
+.ela-perks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.ela-perk-item {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: all 0.3s var(--ela-ease);
+}
+
+.ela-perk-item:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.ela-perk-item i {
+    font-size: 20px;
+    color: #ffde59;
+    margin-bottom: 2px;
+}
+
+.ela-perk-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ela-white);
+    line-height: 1.3;
+}
+
+.ela-perk-desc {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--ela-white-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Instagram Embed Card
+   -------------------------------------------------------------------------- */
+.ela-embed-card {
+    padding: 18px;
+}
+
+.ela-embed-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.ela-head-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.ela-embed-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.ela-embed-titles h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ela-white);
+}
+
+.ela-embed-handle {
+    font-size: 12px;
+    color: var(--ela-white-muted);
+}
+
+.ela-follow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: var(--ela-white);
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: all 0.25s var(--ela-ease);
+}
+
+.ela-follow-btn:hover {
+    background: #ffffff;
+    color: var(--ela-indigo-vivid);
+    border-color: #ffffff;
+    box-shadow: 0 4px 14px rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.ela-embed-frame {
+    position: relative;
+    width: 100%;
+    min-height: 380px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ela-embed-frame iframe {
+    width: 100%;
+    height: 440px;
+    border: none;
+    display: block;
+    border-radius: 18px;
+    background: transparent;
+}
+
+.ela-embed-skeleton {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    color: var(--ela-white-muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.ela-embed-skeleton i {
+    font-size: 36px;
+    animation: ela-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes ela-pulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+.ela-embed-frame.is-ready .ela-embed-skeleton {
+    opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   TikTok Creator Showcase Card
+   -------------------------------------------------------------------------- */
+.ela-tiktok-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    transition: all 0.3s var(--ela-ease);
+}
+
+.ela-tiktok-card:hover {
+    background: rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.ela-tt-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.ela-tt-avatar-wrap {
+    position: relative;
+    width: 52px;
+    height: 52px;
+}
+
+.ela-tt-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    background: #ffffff;
+}
+
+.ela-tt-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #20d5ec;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    border: 1.5px solid #000000;
+}
+
+.ela-tt-meta {
+    flex: 1;
+}
+
+.ela-tt-name {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ela-white);
+}
+
+.ela-tt-handle {
+    font-size: 12px;
+    color: var(--ela-white-muted);
+}
+
+.ela-tt-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.ela-tt-tags span {
+    font-size: 10.5px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--ela-white);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* 3 TikTok Video Teasers */
+.ela-tt-videos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.ela-tt-video-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ela-tt-thumb {
+    position: relative;
+    aspect-ratio: 9 / 14;
+    border-radius: 12px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: flex-end;
+    padding: 6px;
+}
+
+.ela-tt-thumb--1 {
+    background: linear-gradient(180deg, rgba(185, 18, 253, 0.4) 0%, rgba(11, 2, 32, 0.85) 100%),
+        radial-gradient(circle at 50% 30%, #ff45d8, #7408fd);
+}
+
+.ela-tt-thumb--2 {
+    background: linear-gradient(180deg, rgba(7, 24, 230, 0.4) 0%, rgba(11, 2, 32, 0.85) 100%),
+        radial-gradient(circle at 50% 30%, #7408fd, #0718e6);
+}
+
+.ela-tt-thumb--3 {
+    background: linear-gradient(180deg, rgba(231, 122, 203, 0.4) 0%, rgba(11, 2, 32, 0.85) 100%),
+        radial-gradient(circle at 50% 30%, #b912fd, #4b24e9);
+}
+
+.ela-tt-views {
+    font-size: 10px;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    z-index: 2;
+}
+
+.ela-tt-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s var(--ela-ease), background 0.25s ease;
+}
+
+.ela-tiktok-card:hover .ela-tt-play-overlay {
+    transform: scale(1.15);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.ela-tt-vid-title {
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--ela-white);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.ela-tt-cta {
+    display: flex;
+    justify-content: center;
+}
+
+.ela-tt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #000000;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: all 0.25s var(--ela-ease);
+}
+
+.ela-tiktok-card:hover .ela-tt-btn {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Floating Share Button & Share Modal
+   -------------------------------------------------------------------------- */
+.ela-float-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px;
+    background: rgba(18, 4, 45, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), var(--ela-glow-magenta);
+}
+
+.ela-float-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #b912fd 0%, #7408fd 50%, #0718e6 100%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s var(--ela-ease);
+}
+
+.ela-float-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 18px rgba(185, 18, 253, 0.7);
+}
+
+/* Share Modal */
+.ela-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(11, 2, 32, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.ela-modal-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.ela-modal {
+    width: 100%;
+    max-width: 400px;
+    background: linear-gradient(145deg, rgba(32, 8, 70, 0.95) 0%, rgba(11, 2, 35, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), var(--ela-glow-magenta);
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.35s var(--ela-ease-spring);
+}
+
+.ela-modal-backdrop.is-open .ela-modal {
+    transform: translateY(0) scale(1);
+}
+
+.ela-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.ela-modal-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--ela-white);
+}
+
+.ela-modal-close {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--ela-white);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.ela-modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.ela-modal-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    margin-bottom: 16px;
+}
+
+.ela-modal-qr img {
+    width: 140px;
+    height: 140px;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 8px;
+}
+
+.ela-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ela-modal-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s var(--ela-ease);
+}
+
+.ela-modal-btn--primary {
+    background: linear-gradient(135deg, #b912fd 0%, #7408fd 100%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+}
+
+.ela-modal-btn--primary:hover {
+    box-shadow: 0 4px 16px rgba(185, 18, 253, 0.6);
+    transform: translateY(-2px);
+}
+
+.ela-modal-btn--secondary {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.ela-modal-btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Toast Notification */
+.ela-toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #110325;
+    border: 1px solid var(--ela-magenta);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), var(--ela-glow-magenta);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s var(--ela-ease);
+    z-index: 1000;
+}
+
+.ela-toast.is-active {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.ela-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 24px;
+}
+
+.ela-footer-logo {
+    max-height: 42px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.95;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.ela-footer p {
+    font-size: 12px;
+    color: var(--ela-white-dim);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adaptations
+   -------------------------------------------------------------------------- */
+@media (max-width: 420px) {
+    .ela {
+        padding: 20px 12px 70px;
+    }
+
+    .ela-banner {
+        height: 160px;
+    }
+
+    .ela-banner-logo {
+        max-height: 50px;
+        margin-bottom: 18px;
+    }
+
+    .ela-avatar {
+        --ela-a: 96px;
+        margin: -48px auto 12px;
+    }
+
+    .ela-name {
+        font-size: 23px;
+    }
+
+    .ela-tagline {
+        font-size: 13.5px;
+    }
+
+    .ela-cta-card {
+        padding: 16px 12px;
+    }
+
+    .ela-cta-badge-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .ela-cta-title {
+        font-size: 15px;
+    }
+
+    .ela-perks-grid {
+        grid-template-columns: 1fr;
+    }
+}

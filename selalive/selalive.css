@@ -1,0 +1,1448 @@
+/* ==========================================================================
+   SELA LIVE AGENCY — PREMIUM LINK-IN-BIO DESIGN SYSTEM (selalive.css)
+   Scoped completely under .sla so it cannot conflict with WordPress or Elementor.
+   Theme: Vibrant Electric Violet & Magenta Glass (#8E42E7 -> #E729F2 -> #2A06B1)
+   Website Context: https://selalive.app/
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap');
+
+/* --------------------------------------------------------------------------
+   Tokens & Base Scope
+   -------------------------------------------------------------------------- */
+.sla {
+    /* Brand Color Palette */
+    --sla-violet: #8e42e7;
+    --sla-violet-deep: #6f25ca;
+    --sla-magenta: #e729f2;
+    --sla-magenta-bright: #ff3df8;
+    --sla-pink-neon: #ff52d9;
+    --sla-indigo-deep: #2a06b1;
+    --sla-navy-dark: #12032b;
+
+    /* Neutrals & Text */
+    --sla-white: #ffffff;
+    --sla-white-muted: rgba(255, 255, 255, 0.88);
+    --sla-white-dim: rgba(255, 255, 255, 0.68);
+    --sla-white-subtle: rgba(255, 255, 255, 0.42);
+
+    /* Liquid Frosted Glass Surfaces */
+    --sla-glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.08) 100%);
+    --sla-glass-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.14) 100%);
+    --sla-glass-border: rgba(255, 255, 255, 0.36);
+    --sla-glass-border-hover: rgba(255, 255, 255, 0.78);
+    --sla-glass-shadow: 0 20px 48px -12px rgba(42, 6, 177, 0.42), 0 2px 10px rgba(0, 0, 0, 0.1);
+    --sla-glass-inset-glow: inset 0 1px 1px rgba(255, 255, 255, 0.6);
+
+    /* Glow Tokens */
+    --sla-glow-magenta: 0 0 28px rgba(231, 41, 242, 0.65);
+    --sla-glow-violet: 0 0 28px rgba(142, 66, 231, 0.65);
+
+    /* Easings */
+    --sla-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --sla-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* Base Layout */
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 100vh;
+    padding: 24px 16px 80px;
+    color: var(--sla-white);
+    background: linear-gradient(180deg,
+            #8e42e7 0%,
+            #9b34eb 18%,
+            #be2cf0 42%,
+            #e729f2 68%,
+            #791da3 86%,
+            #2a06b1 100%);
+    font-family: "Manrope", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: left;
+    -webkit-font-smoothing: antialiased;
+    box-sizing: border-box;
+}
+
+.sla *,
+.sla *::before,
+.sla *::after {
+    box-sizing: border-box;
+}
+
+.sla img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+.sla h1,
+.sla h2,
+.sla h3,
+.sla p,
+.sla blockquote,
+.sla figure {
+    margin: 0;
+    padding: 0;
+}
+
+.sla a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.sla i.ph,
+.sla i.ph-fill {
+    flex: none;
+    line-height: 1;
+}
+
+.sla :focus-visible {
+    outline: 3px solid var(--sla-magenta-bright);
+    outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   Ambient Background & Floating Blobs
+   -------------------------------------------------------------------------- */
+.sla-bg {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.sla-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(50px);
+    animation: sla-float 20s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+.sla-blob--1 {
+    top: -100px;
+    left: -120px;
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, rgba(231, 41, 242, 0.6) 0%, rgba(231, 41, 242, 0) 70%);
+}
+
+.sla-blob--2 {
+    top: 120px;
+    right: -130px;
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(142, 66, 231, 0.68) 0%, rgba(142, 66, 231, 0) 70%);
+    animation-delay: -5s;
+}
+
+.sla-blob--3 {
+    top: 38%;
+    left: -160px;
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, rgba(255, 82, 217, 0.52) 0%, rgba(255, 82, 217, 0) 70%);
+    animation-delay: -3s;
+}
+
+.sla-blob--4 {
+    top: 60%;
+    right: -150px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(111, 37, 202, 0.6) 0%, rgba(111, 37, 202, 0) 70%);
+    animation-delay: -8s;
+}
+
+.sla-blob--5 {
+    bottom: -80px;
+    left: -100px;
+    width: 460px;
+    height: 460px;
+    background: radial-gradient(circle, rgba(231, 41, 242, 0.58) 0%, rgba(231, 41, 242, 0) 70%);
+    animation-delay: -12s;
+}
+
+@keyframes sla-float {
+    0% {
+        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    }
+
+    50% {
+        transform: translate3d(24px, -36px, 0) scale(1.08) rotate(6deg);
+    }
+
+    100% {
+        transform: translate3d(-20px, 30px, 0) scale(0.94) rotate(-6deg);
+    }
+}
+
+/* Subtle Tech Dot Overlay */
+.sla-grid-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+/* --------------------------------------------------------------------------
+   Container Shell
+   -------------------------------------------------------------------------- */
+.sla-shell {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   Glass Surface Shared Styles
+   -------------------------------------------------------------------------- */
+.sla-glass {
+    position: relative;
+    background: var(--sla-glass-bg);
+    border: 1px solid var(--sla-glass-border);
+    border-radius: 26px;
+    box-shadow: var(--sla-glass-shadow), var(--sla-glass-inset-glow);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    transition: transform 0.35s var(--sla-ease), border-color 0.35s var(--sla-ease),
+        box-shadow 0.35s var(--sla-ease), background 0.35s var(--sla-ease);
+    overflow: hidden;
+}
+
+.sla-glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(350px circle at var(--mx, -500px) var(--my, -500px),
+            rgba(255, 255, 255, 0.3),
+            transparent 50%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 2;
+}
+
+.sla-glass:hover::before {
+    opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   Scroll Reveal Animation
+   -------------------------------------------------------------------------- */
+.sla-reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.55s var(--sla-ease), transform 0.55s var(--sla-ease);
+    will-change: opacity, transform;
+}
+
+.sla-reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Profile Header
+   -------------------------------------------------------------------------- */
+.sla-profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding-bottom: 4px;
+}
+
+/* Banner Frame with Ambient Glowing Orbs */
+.sla-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    border-radius: 32px;
+    background:
+        radial-gradient(circle at 50% 25%,
+            rgba(255, 255, 255, 0.32),
+            rgba(255, 255, 255, 0) 65%),
+        radial-gradient(circle at 85% 85%,
+            rgba(231, 41, 242, 0.45),
+            rgba(231, 41, 242, 0) 60%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(142, 66, 231, 0.45) 50%, rgba(231, 41, 242, 0.35) 100%);
+    box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.9), 0 20px 45px -12px rgba(42, 6, 177, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.sla-banner-decor {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sla-banner-decor .sla-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(26px);
+    opacity: 0.85;
+    will-change: transform;
+}
+
+.sla-banner-decor .sla-orb--1 {
+    top: -25px;
+    left: 8%;
+    width: 130px;
+    height: 130px;
+    background: radial-gradient(circle, rgba(255, 61, 248, 0.9) 0%, rgba(255, 61, 248, 0) 70%);
+    animation: sla-float 9s ease-in-out infinite alternate;
+}
+
+.sla-banner-decor .sla-orb--2 {
+    bottom: -30px;
+    right: 8%;
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle, rgba(142, 66, 231, 0.85) 0%, rgba(142, 66, 231, 0) 70%);
+    animation: sla-float 12s ease-in-out infinite alternate-reverse;
+}
+
+.sla-banner-logo {
+    position: relative;
+    z-index: 2;
+    width: auto;
+    max-width: 65%;
+    max-height: 60px;
+    object-fit: contain;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 6px 20px rgba(0, 0, 0, 0.35));
+}
+
+/* Avatar with Glowing Ring */
+.sla-avatar {
+    --sla-a: 106px;
+    position: relative;
+    z-index: 3;
+    width: var(--sla-a);
+    height: var(--sla-a);
+    margin: -53px auto 14px;
+    padding: 5px;
+    border-radius: 50%;
+    background: linear-gradient(145deg,
+            rgba(255, 255, 255, 0.95),
+            rgba(255, 255, 255, 0.4));
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.95),
+        0 0 0 5px rgba(231, 41, 242, 0.4),
+        0 20px 40px -10px rgba(42, 6, 177, 0.55);
+}
+
+.sla-avatar-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg,
+            #e729f2,
+            #ff52d9,
+            #8e42e7,
+            #ffffff,
+            #e729f2);
+    animation: sla-spin 8s linear infinite;
+    filter: drop-shadow(0 0 16px rgba(231, 41, 242, 0.75));
+    z-index: -1;
+}
+
+@keyframes sla-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.sla-avatar-inner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #1b073b 0%, #2f0e63 55%, #160434 100%);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+.sla-avatar-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.sla-name {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--sla-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.sla-name i {
+    color: #ffde59;
+    font-size: 24px;
+    filter: drop-shadow(0 0 10px rgba(255, 222, 89, 0.8));
+    animation: sla-badge-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes sla-badge-pulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+.sla-tagline {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--sla-white-muted);
+    max-width: 420px;
+    margin: 0 auto 16px;
+    font-weight: 500;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+}
+
+/* Feature Chips */
+.sla-chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.sla-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--sla-white);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: all 0.25s var(--sla-ease);
+}
+
+.sla-chip:hover {
+    background: rgba(255, 255, 255, 0.26);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.sla-chip i {
+    font-size: 14px;
+    color: #ffde59;
+}
+
+/* --------------------------------------------------------------------------
+   Primary Action Cards (Become Agency & Become Host)
+   -------------------------------------------------------------------------- */
+.sla-cta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.sla-cta-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 16px;
+    border-radius: 24px;
+    color: var(--sla-white);
+    text-decoration: none;
+    overflow: hidden;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+    transition: all 0.35s var(--sla-ease);
+}
+
+.sla-cta-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    border-color: rgba(255, 255, 255, 0.85);
+}
+
+/* Agency Card Accent (Fuchsia Glow) */
+.sla-cta-agency {
+    background: linear-gradient(145deg, rgba(231, 41, 242, 0.45) 0%, rgba(142, 66, 231, 0.25) 100%);
+}
+
+.sla-cta-agency:hover {
+    box-shadow: 0 20px 42px -8px rgba(231, 41, 242, 0.6), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+/* Host Card Accent (Violet Glow) */
+.sla-cta-host {
+    background: linear-gradient(145deg, rgba(142, 66, 231, 0.5) 0%, rgba(42, 6, 177, 0.3) 100%);
+}
+
+.sla-cta-host:hover {
+    box-shadow: 0 20px 42px -8px rgba(142, 66, 231, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.8);
+}
+
+.sla-cta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.sla-cta-badge-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s var(--sla-ease-spring);
+}
+
+.sla-cta-card:hover .sla-cta-badge-icon {
+    transform: scale(1.1) rotate(-4deg);
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.sla-cta-arrow {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    transition: transform 0.3s var(--sla-ease), background 0.3s ease;
+}
+
+.sla-cta-card:hover .sla-cta-arrow {
+    transform: translate(3px, -3px);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.sla-cta-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 4px;
+    color: var(--sla-white);
+}
+
+.sla-cta-sub {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--sla-white-muted);
+}
+
+/* Light Shine Effect */
+.sla-shine {
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(255, 255, 255, 0.25),
+            transparent);
+    transform: skewX(-22deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+.sla-cta-card:hover .sla-shine {
+    left: 140%;
+}
+
+/* --------------------------------------------------------------------------
+   Contact Channel Link Cards (WhatsApp, Telegram, Email, Web)
+   -------------------------------------------------------------------------- */
+.sla-link {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    border-radius: 20px;
+    gap: 14px;
+    color: var(--sla-white);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.sla-link:hover {
+    transform: translateY(-3px) scale(1.01);
+    border-color: var(--sla-glass-border-hover);
+    background: var(--sla-glass-bg-hover);
+    box-shadow: 0 16px 36px -10px rgba(42, 6, 177, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+}
+
+.sla-link-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s var(--sla-ease-spring);
+}
+
+.sla-link:hover .sla-link-icon {
+    transform: scale(1.12);
+}
+
+/* Icon Tones */
+.sla-tone-wa {
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+    color: #ffffff;
+}
+
+.sla-tone-tg {
+    background: linear-gradient(135deg, #2aabee 0%, #229ed9 100%);
+    color: #ffffff;
+}
+
+.sla-tone-email {
+    background: linear-gradient(135deg, #ea4335 0%, #c5221f 100%);
+    color: #ffffff;
+}
+
+.sla-tone-ig {
+    background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+    color: #ffffff;
+}
+
+.sla-tone-tiktok {
+    background: #000000;
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(255, 0, 79, 0.4), 0 0 14px rgba(0, 242, 234, 0.4);
+}
+
+.sla-tone-threads {
+    background: linear-gradient(135deg, #222222 0%, #000000 100%);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.2);
+}
+
+.sla-tone-x {
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    color: #ffffff;
+    box-shadow: 0 0 14px rgba(255, 255, 255, 0.22);
+}
+
+.sla-tone-fb {
+    background: linear-gradient(135deg, #1877f2 0%, #0b5ed7 100%);
+    color: #ffffff;
+}
+
+.sla-tone-web {
+    background: linear-gradient(135deg, #8e42e7 0%, #e729f2 100%);
+    color: #ffffff;
+}
+
+.sla-link-text {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.sla-link-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15.5px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--sla-white);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sla-link-sub {
+    font-size: 12.5px;
+    color: var(--sla-white-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top: 2px;
+}
+
+.sla-link-arrow {
+    font-size: 18px;
+    color: var(--sla-white-dim);
+    transition: transform 0.3s var(--sla-ease), color 0.3s ease;
+}
+
+.sla-link:hover .sla-link-arrow {
+    transform: translate(3px, -3px);
+    color: var(--sla-white);
+}
+
+/* --------------------------------------------------------------------------
+   Section Dividers
+   -------------------------------------------------------------------------- */
+.sla-section-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+    margin-bottom: 2px;
+}
+
+.sla-section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--sla-white);
+    white-space: nowrap;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(8px);
+}
+
+.sla-section-label i {
+    color: #ffde59;
+}
+
+.sla-section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.35) 0%, transparent 100%);
+}
+
+/* --------------------------------------------------------------------------
+   Agency Perks ("Why Choose Us") Card
+   -------------------------------------------------------------------------- */
+.sla-perks-card {
+    padding: 22px 18px;
+}
+
+.sla-perks-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.sla-perks-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(231, 41, 242, 0.4) 0%, rgba(142, 66, 231, 0.4) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    color: #ffde59;
+}
+
+.sla-perks-titles h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--sla-white);
+}
+
+.sla-perks-titles p {
+    font-size: 12px;
+    color: var(--sla-white-muted);
+}
+
+.sla-perks-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.sla-perk-item {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    transition: all 0.3s var(--sla-ease);
+}
+
+.sla-perk-item:hover {
+    background: rgba(255, 255, 255, 0.22);
+    border-color: rgba(255, 255, 255, 0.6);
+    transform: translateY(-2px);
+}
+
+.sla-perk-item i {
+    font-size: 20px;
+    color: #ffde59;
+    margin-bottom: 2px;
+}
+
+.sla-perk-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--sla-white);
+    line-height: 1.3;
+}
+
+.sla-perk-desc {
+    font-size: 11.5px;
+    line-height: 1.4;
+    color: var(--sla-white-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Instagram Embed Card
+   -------------------------------------------------------------------------- */
+.sla-embed-card {
+    padding: 18px;
+}
+
+.sla-embed-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.sla-head-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sla-embed-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.sla-embed-titles h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--sla-white);
+}
+
+.sla-embed-handle {
+    font-size: 12px;
+    color: var(--sla-white-muted);
+}
+
+.sla-follow-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    color: var(--sla-white);
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: all 0.25s var(--sla-ease);
+}
+
+.sla-follow-btn:hover {
+    background: #ffffff;
+    color: var(--sla-indigo-deep);
+    border-color: #ffffff;
+    box-shadow: 0 4px 14px rgba(255, 255, 255, 0.4);
+    transform: translateY(-2px);
+}
+
+.sla-embed-frame {
+    position: relative;
+    width: 100%;
+    min-height: 380px;
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sla-embed-frame iframe {
+    width: 100%;
+    height: 440px;
+    border: none;
+    display: block;
+    border-radius: 18px;
+    background: transparent;
+}
+
+.sla-embed-skeleton {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+    color: var(--sla-white-muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.sla-embed-skeleton i {
+    font-size: 36px;
+    animation: sla-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes sla-pulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(0.95);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+}
+
+.sla-embed-frame.is-ready .sla-embed-skeleton {
+    opacity: 0;
+}
+
+/* --------------------------------------------------------------------------
+   TikTok Creator Showcase Card
+   -------------------------------------------------------------------------- */
+.sla-tiktok-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 18px;
+    transition: all 0.3s var(--sla-ease);
+}
+
+.sla-tiktok-card:hover {
+    background: rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.sla-tt-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.sla-tt-avatar-wrap {
+    position: relative;
+    width: 52px;
+    height: 52px;
+}
+
+.sla-tt-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ffffff;
+    background: #ffffff;
+}
+
+.sla-tt-badge {
+    position: absolute;
+    bottom: -2px;
+    right: -2px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #20d5ec;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    border: 1.5px solid #000000;
+}
+
+.sla-tt-meta {
+    flex: 1;
+}
+
+.sla-tt-name {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--sla-white);
+}
+
+.sla-tt-handle {
+    font-size: 12px;
+    color: var(--sla-white-muted);
+}
+
+.sla-tt-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.sla-tt-tags span {
+    font-size: 10.5px;
+    font-weight: 600;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 2px 7px;
+    border-radius: 4px;
+    color: var(--sla-white);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+/* 3 TikTok Video Teasers */
+.sla-tt-videos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.sla-tt-video-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sla-tt-thumb {
+    position: relative;
+    aspect-ratio: 9 / 14;
+    border-radius: 12px;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: flex-end;
+    padding: 6px;
+}
+
+.sla-tt-thumb--1 {
+    background: linear-gradient(180deg, rgba(231, 41, 242, 0.4) 0%, rgba(14, 3, 33, 0.85) 100%),
+        radial-gradient(circle at 50% 30%, #ff52d9, #6f25ca);
+}
+
+.sla-tt-thumb--2 {
+    background: linear-gradient(180deg, rgba(142, 66, 231, 0.4) 0%, rgba(14, 3, 33, 0.85) 100%),
+        radial-gradient(circle at 50% 30%, #8e42e7, #2a06b1);
+}
+
+.sla-tt-thumb--3 {
+    background: linear-gradient(180deg, rgba(255, 82, 217, 0.4) 0%, rgba(14, 3, 33, 0.85) 100%),
+        radial-gradient(circle at 50% 30%, #ff3df8, #8e42e7);
+}
+
+.sla-tt-views {
+    font-size: 10px;
+    font-weight: 700;
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.8);
+    z-index: 2;
+}
+
+.sla-tt-play-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: rgba(255, 255, 255, 0.9);
+    background: rgba(0, 0, 0, 0.15);
+    transition: transform 0.25s var(--sla-ease), background 0.25s ease;
+}
+
+.sla-tiktok-card:hover .sla-tt-play-overlay {
+    transform: scale(1.15);
+    background: rgba(0, 0, 0, 0.25);
+}
+
+.sla-tt-vid-title {
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 600;
+    color: var(--sla-white);
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+.sla-tt-cta {
+    display: flex;
+    justify-content: center;
+}
+
+.sla-tt-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #000000;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: all 0.25s var(--sla-ease);
+}
+
+.sla-tiktok-card:hover .sla-tt-btn {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(255, 255, 255, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   Floating Share Button & Share Modal
+   -------------------------------------------------------------------------- */
+.sla-float-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 2px;
+    background: rgba(20, 4, 46, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25), var(--sla-glow-magenta);
+}
+
+.sla-float-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e729f2 0%, #8e42e7 100%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s var(--sla-ease);
+}
+
+.sla-float-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 18px rgba(231, 41, 242, 0.7);
+}
+
+/* Share Modal */
+.sla-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 3, 33, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+.sla-modal-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.sla-modal {
+    width: 100%;
+    max-width: 400px;
+    background: linear-gradient(145deg, rgba(38, 12, 75, 0.95) 0%, rgba(18, 4, 40, 0.95) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6), var(--sla-glow-magenta);
+    transform: translateY(20px) scale(0.95);
+    transition: all 0.35s var(--sla-ease-spring);
+}
+
+.sla-modal-backdrop.is-open .sla-modal {
+    transform: translateY(0) scale(1);
+}
+
+.sla-modal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.sla-modal-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--sla-white);
+}
+
+.sla-modal-close {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--sla-white);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sla-modal-close:hover {
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(90deg);
+}
+
+.sla-modal-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    margin-bottom: 16px;
+}
+
+.sla-modal-qr img {
+    width: 140px;
+    height: 140px;
+    border-radius: 12px;
+    background: #ffffff;
+    padding: 8px;
+}
+
+.sla-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sla-modal-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.25s var(--sla-ease);
+}
+
+.sla-modal-btn--primary {
+    background: linear-gradient(135deg, #e729f2 0%, #8e42e7 100%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    color: #ffffff;
+}
+
+.sla-modal-btn--primary:hover {
+    box-shadow: 0 4px 16px rgba(231, 41, 242, 0.6);
+    transform: translateY(-2px);
+}
+
+.sla-modal-btn--secondary {
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    color: #ffffff;
+}
+
+.sla-modal-btn--secondary:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+/* Toast Notification */
+.sla-toast {
+    position: fixed;
+    bottom: 84px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #110325;
+    border: 1px solid var(--sla-magenta);
+    color: #ffffff;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), var(--sla-glow-magenta);
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.3s var(--sla-ease);
+    z-index: 1000;
+}
+
+.sla-toast.is-active {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+.sla-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding-top: 16px;
+    padding-bottom: 24px;
+}
+
+.sla-footer-logo {
+    max-height: 42px;
+    width: auto;
+    object-fit: contain;
+    opacity: 0.95;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.sla-footer p {
+    font-size: 12px;
+    color: var(--sla-white-dim);
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adaptations
+   -------------------------------------------------------------------------- */
+@media (max-width: 420px) {
+    .sla {
+        padding: 20px 12px 70px;
+    }
+
+    .sla-banner {
+        height: 160px;
+    }
+
+    .sla-banner-logo {
+        max-height: 50px;
+        margin-bottom: 18px;
+    }
+
+    .sla-avatar {
+        --sla-a: 96px;
+        margin: -48px auto 12px;
+    }
+
+    .sla-name {
+        font-size: 23px;
+    }
+
+    .sla-tagline {
+        font-size: 13.5px;
+    }
+
+    .sla-cta-card {
+        padding: 16px 12px;
+    }
+
+    .sla-cta-badge-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .sla-cta-title {
+        font-size: 15px;
+    }
+
+    .sla-perks-grid {
+        grid-template-columns: 1fr;
+    }
+}
